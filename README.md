@@ -231,7 +231,7 @@ curl -F device="abc-def" -b "refresh_token=123.abcdef..." /wp-json/jwt-auth/v1/t
 Apps that cannot use cookies, such as mobile apps or apps on another domain, can send and receive the refresh token in the request and response body instead.
 
 - To receive the refresh token in the response body, add the parameter `token_transport` with the value `body` when logging in with `username` and `password`. The refresh token is then returned as `data.refresh_token` instead of a cookie, and any refresh token cookie is expired.
-- To use the refresh token, send it as the parameter `refresh_token` to `/wp-json/jwt-auth/v1/token` or `/wp-json/jwt-auth/v1/token/refresh`, with the same `device` it was issued for. A `refresh_token` parameter is used instead of the cookie if both are sent.
+- To use the refresh token, send it in the request body (JSON or form data) as the parameter `refresh_token` to `/wp-json/jwt-auth/v1/token` or `/wp-json/jwt-auth/v1/token/refresh`, with the same `device` it was issued for. A `refresh_token` parameter is used instead of the cookie if both are sent. A `refresh_token` in the URL is ignored.
 - `/wp-json/jwt-auth/v1/token/refresh` replaces the refresh token as before. With `token_transport=body`, the new refresh token is returned as `refresh_token` in the response body; otherwise it is sent as a cookie.
 
 A refresh token in the body is checked in exactly the same way as one in a cookie, and is revoked in the same way when the password is changed or the device is removed.
